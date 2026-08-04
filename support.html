@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Support — VFSKILLS</title>
+<meta name="description" content="Get help with VFSKILLS — contact, frequently asked questions, troubleshooting, and methodology references." />
+<meta name="theme-color" content="#0b1220" />
+<link rel="icon" type="image/png" href="VFSKILLS/Assets.xcassets/VFSKILLS.imageset/VFSKILLS.png" />
+<style>
+  :root {
+    --bg-top: #0b1220;
+    --bg-bottom: #050811;
+    --surface: rgba(255, 255, 255, 0.06);
+    --stroke: rgba(255, 255, 255, 0.10);
+    --text-primary: #e8ecf5;
+    --text-secondary: #aab2c5;
+    --text-tertiary: #7a8499;
+    --accent: #5dd1ff;
+    --accent-2: #9b87ff;
+    --good: #4ade80;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "SF Pro Text",
+                 "Helvetica Neue", Arial, sans-serif;
+    color: var(--text-primary);
+    background:
+      radial-gradient(1200px 800px at 80% -10%, rgba(91, 140, 255, 0.18), transparent 60%),
+      radial-gradient(900px 600px at -10% 30%, rgba(155, 135, 255, 0.15), transparent 60%),
+      linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.65;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(11, 18, 32, 0.65);
+    border-bottom: 1px solid var(--stroke);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--text-primary);
+  }
+  .brand img {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    box-shadow: 0 4px 16px rgba(93, 209, 255, 0.35);
+  }
+  .nav-links {
+    display: flex;
+    gap: 22px;
+    font-size: 14px;
+  }
+  .nav-links a { color: var(--text-secondary); }
+  .nav-links a:hover { color: var(--text-primary); text-decoration: none; }
+
+  main { padding: 64px 0 32px; }
+  .doc-header { margin-bottom: 32px; }
+  .doc-header .eyebrow {
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .doc-header h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+  .doc-header .meta {
+    color: var(--text-tertiary);
+    font-size: 13px;
+  }
+
+  .contact-card {
+    background: linear-gradient(135deg, rgba(93, 209, 255, 0.10), rgba(155, 135, 255, 0.10));
+    border: 1px solid rgba(93, 209, 255, 0.25);
+    border-radius: 18px;
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  .contact-card .info h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+  }
+  .contact-card .info p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    border: 1px solid transparent;
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+    color: #0b1220;
+    box-shadow: 0 8px 24px rgba(93, 209, 255, 0.35);
+  }
+  .btn-primary:hover { transform: translateY(-1px); text-decoration: none; }
+  .btn-ghost {
+    background: var(--surface);
+    border-color: var(--stroke);
+    color: var(--text-primary);
+  }
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.10); text-decoration: none; }
+
+  section { padding: 12px 0; }
+  section h2 {
+    font-size: 22px;
+    margin: 32px 0 12px;
+    letter-spacing: -0.01em;
+  }
+  section p { margin: 8px 0; color: var(--text-secondary); }
+  section ul {
+    margin: 8px 0;
+    padding-left: 20px;
+    color: var(--text-secondary);
+  }
+  section li { margin: 4px 0; }
+
+  details {
+    background: var(--surface);
+    border: 1px solid var(--stroke);
+    border-radius: 12px;
+    padding: 0;
+    margin: 10px 0;
+    overflow: hidden;
+  }
+  details summary {
+    cursor: pointer;
+    padding: 14px 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after {
+    content: "+";
+    color: var(--accent);
+    font-size: 20px;
+    font-weight: 400;
+    transition: transform 0.2s ease;
+  }
+  details[open] summary::after {
+    content: "−";
+  }
+  details .answer {
+    padding: 0 18px 16px;
+    color: var(--text-secondary);
+    font-size: 14px;
+  }
+  details .answer p { margin: 6px 0; }
+  details .answer ul { margin: 6px 0; }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--good);
+    margin-top: 6px;
+  }
+  .status .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--good);
+    box-shadow: 0 0 12px var(--good);
+  }
+
+  footer {
+    border-top: 1px solid var(--stroke);
+    padding: 36px 0 48px;
+    margin-top: 32px;
+    color: var(--text-tertiary);
+    font-size: 13px;
+  }
+  .footer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-links { display: flex; gap: 18px; }
+  .footer-links a { color: var(--text-secondary); }
+
+  @media (max-width: 640px) {
+    main { padding: 40px 0 24px; }
+    .nav-links { gap: 14px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <img src="VFSKILLS/Assets.xcassets/VFSKILLS.imageset/VFSKILLS.png" alt="VFSKILLS" />
+      <span>VFSKILLS</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html#features">Features</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="doc-header">
+      <div class="eyebrow">Help</div>
+      <h1>Support</h1>
+      <div class="meta">We're here to help. Real responses, no support tiers.</div>
+      <div class="status"><span class="dot"></span>All systems operational</div>
+    </div>
+
+    <div class="contact-card">
+      <div class="info">
+        <h3>Email the developer</h3>
+        <p>Best for bug reports, feature requests, and methodology questions.</p>
+        <p style="margin-top:8px;"><a href="mailto:emjunkibaslerazutab@gmail.com">emjunkibaslerazutab@gmail.com</a></p>
+      </div>
+      <a class="btn btn-primary" href="mailto:emjunkibaslerazutab@gmail.com?subject=VFSKILLS%20Support">Open Mail</a>
+    </div>
+
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+
+      <details>
+        <summary>Does VFSKILLS make any network requests?</summary>
+        <div class="answer">
+          <p>No. VFSKILLS is fully offline. It does not call home, does not embed analytics, and does not include any third-party SDKs. You can verify this by running the app with the device in airplane mode — everything works.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Where is my data stored?</summary>
+        <div class="answer">
+          <p>Everything — saved scenarios, default values, unit preferences — lives in the app's local sandbox on your device. Removing the app removes all of it. We do not back up to iCloud or any other service.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>What does the Local Baseline feature do?</summary>
+        <div class="answer">
+          <p>If you opt in, VFSKILLS uses your current coordinates to estimate the local stability regime at the time of day. The location is never uploaded: it is read once, used to compute the regime, and discarded. You can revoke Location access at any time in <em>iOS Settings → Privacy &amp; Security → Location Services</em>.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Can I import a CSV profile from a screenshot?</summary>
+        <div class="answer">
+          <p>Yes. Open the Calculator, tap the import icon, and choose either Photo Library or Camera. The image is OCR-read on-device using Apple's Vision framework, then parsed into a height/temperature/wind profile. For best results, use a clean, high-contrast screenshot with consistent column alignment.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>How do I export a scenario report?</summary>
+        <div class="answer">
+          <p>Open the scenario from the Scenarios tab, tap the share icon, and choose <em>Save to Photos</em>. The report is rendered as a PNG with the regime summary, Richardson numbers, and chart. You can also AirDrop or share it via the system share sheet.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>What formulas does VFSKILLS use?</summary>
+        <div class="answer">
+          <p>Bulk and gradient Richardson numbers follow standard boundary-layer meteorology references: Stull (1988) for the bulk framework, Turner (1973) workbook for the stability-class scheme, and Monin–Obukhov similarity for the gradient form. The Reference tab in the app lists the exact expressions and thresholds used.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Is VFSKILLS suitable for safety-critical decisions?</summary>
+        <div class="answer">
+          <p>No. VFSKILLS is an engineering aid, not a substitute for instrument calibration, professional meteorological judgement, or regulatory compliance. Do not use it for flight planning, marine operations, or any safety-critical decision. See the in-app <em>Disclaimer</em> and our <a href="terms.html">Terms of Use</a>.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Can I clear my saved scenarios?</summary>
+        <div class="answer">
+          <p>Yes. Open <em>Settings</em> inside the app and tap <em>Clear Saved Scenarios</em>. This wipes every saved scenario from the on-device store. The action is irreversible.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>How do I report a bug?</summary>
+        <div class="answer">
+          <p>Email <a href="mailto:emjunkibaslerazutab@gmail.com">emjunkibaslerazutab@gmail.com</a> with a short description, the iOS version, the device model, and — if possible — a screenshot or the raw input values that produced the issue. Because VFSKILLS has no telemetry, we rely on your reports to find bugs.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="troubleshooting">
+      <h2>Troubleshooting</h2>
+
+      <h3 style="font-size:16px;margin-top:20px;">"Location is unavailable" in the Local Baseline card</h3>
+      <ul>
+        <li>Confirm Location Services is enabled: <em>iOS Settings → Privacy &amp; Security → Location Services</em>.</li>
+        <li>Confirm VFSKILLS has <em>While Using</em> permission.</li>
+        <li>If you previously denied permission, the system will not re-prompt — re-enable it from Settings.</li>
+      </ul>
+
+      <h3 style="font-size:16px;margin-top:20px;">OCR didn't pick up my CSV</h3>
+      <ul>
+        <li>Use a high-contrast screenshot with crisp text.</li>
+        <li>Make sure columns are aligned and there are no rotated or skewed images.</li>
+        <li>If a row is still missing after OCR, edit the values by hand in the Calculator — the editor is unit-aware.</li>
+      </ul>
+
+      <h3 style="font-size:16px;margin-top:20px;">Export to Photos failed</h3>
+      <ul>
+        <li>Confirm VFSKILLS has <em>Add to Photos</em> permission in iOS Settings.</li>
+        <li>Check available storage on the device.</li>
+      </ul>
+    </section>
+
+    <section id="response">
+      <h2>Response Time</h2>
+      <p>
+        We aim to reply within <strong>2 business days</strong>. Because there is no telemetry, you
+        will only hear from us when you reach out — and that's by design.
+      </p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="container footer-row">
+    <div>© 2026 VFSKILLS. Built with UIKit, offline by design.</div>
+    <div class="footer-links">
+      <a href="privacy.html">Privacy</a>
+      <a href="support.html">Support</a>
+      <a href="terms.html">Terms of Use</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

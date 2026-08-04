@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Terms of Use — VFSKILLS</title>
+<meta name="description" content="VFSKILLS Terms of Use. Read before relying on any output the app produces." />
+<meta name="theme-color" content="#0b1220" />
+<link rel="icon" type="image/png" href="VFSKILLS/Assets.xcassets/VFSKILLS.imageset/VFSKILLS.png" />
+<style>
+  :root {
+    --bg-top: #0b1220;
+    --bg-bottom: #050811;
+    --surface: rgba(255, 255, 255, 0.06);
+    --stroke: rgba(255, 255, 255, 0.10);
+    --text-primary: #e8ecf5;
+    --text-secondary: #aab2c5;
+    --text-tertiary: #7a8499;
+    --accent: #5dd1ff;
+    --accent-2: #9b87ff;
+    --warn: #fbbf24;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "SF Pro Text",
+                 "Helvetica Neue", Arial, sans-serif;
+    color: var(--text-primary);
+    background:
+      radial-gradient(1200px 800px at 80% -10%, rgba(91, 140, 255, 0.18), transparent 60%),
+      radial-gradient(900px 600px at -10% 30%, rgba(155, 135, 255, 0.15), transparent 60%),
+      linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.65;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(11, 18, 32, 0.65);
+    border-bottom: 1px solid var(--stroke);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--text-primary);
+  }
+  .brand img {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    box-shadow: 0 4px 16px rgba(93, 209, 255, 0.35);
+  }
+  .nav-links {
+    display: flex;
+    gap: 22px;
+    font-size: 14px;
+  }
+  .nav-links a { color: var(--text-secondary); }
+  .nav-links a:hover { color: var(--text-primary); text-decoration: none; }
+
+  main { padding: 64px 0 32px; }
+  .doc-header { margin-bottom: 32px; }
+  .doc-header .eyebrow {
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .doc-header h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+  .doc-header .meta {
+    color: var(--text-tertiary);
+    font-size: 13px;
+  }
+
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--stroke);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 32px;
+  }
+  .toc h2 {
+    font-size: 13px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin: 0 0 10px;
+  }
+  .toc ul {
+    margin: 0;
+    padding: 0 0 0 18px;
+    color: var(--text-secondary);
+    font-size: 14px;
+  }
+  .toc li { margin: 4px 0; }
+
+  section { padding: 12px 0; }
+  section h2 {
+    font-size: 22px;
+    margin: 32px 0 12px;
+    letter-spacing: -0.01em;
+  }
+  section p { margin: 8px 0; color: var(--text-secondary); }
+  section ul {
+    margin: 8px 0;
+    padding-left: 20px;
+    color: var(--text-secondary);
+  }
+  section li { margin: 4px 0; }
+
+  .callout {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.08), rgba(251, 113, 133, 0.08));
+    border: 1px solid rgba(251, 191, 36, 0.30);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 18px 0;
+    color: var(--text-primary);
+  }
+  .callout strong { color: var(--warn); }
+
+  footer {
+    border-top: 1px solid var(--stroke);
+    padding: 36px 0 48px;
+    margin-top: 32px;
+    color: var(--text-tertiary);
+    font-size: 13px;
+  }
+  .footer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-links { display: flex; gap: 18px; }
+  .footer-links a { color: var(--text-secondary); }
+
+  @media (max-width: 640px) {
+    main { padding: 40px 0 24px; }
+    .nav-links { gap: 14px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <img src="VFSKILLS/Assets.xcassets/VFSKILLS.imageset/VFSKILLS.png" alt="VFSKILLS" />
+      <span>VFSKILLS</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html#features">Features</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="doc-header">
+      <div class="eyebrow">Legal</div>
+      <h1>Terms of Use</h1>
+      <div class="meta">Effective: 2026-08-04 · Applies to VFSKILLS for iOS / iPadOS</div>
+    </div>
+
+    <div class="toc">
+      <h2>Contents</h2>
+      <ul>
+        <li><a href="#acceptance">Acceptance of Terms</a></li>
+        <li><a href="#license">License</a></li>
+        <li><a href="#use">Permitted Use</a></li>
+        <li><a href="#disclaimer">Engineering Disclaimer</a></li>
+        <li><a href="#no-warranty">No Warranty</a></li>
+        <li><a href="#liability">Limitation of Liability</a></li>
+        <li><a href="#ip">Intellectual Property</a></li>
+        <li><a href="#third-party">Third-Party Components</a></li>
+        <li><a href="#changes">Changes to These Terms</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <section id="acceptance">
+      <h2>1. Acceptance of Terms</h2>
+      <p>
+        By downloading, installing, or using VFSKILLS (the "App"), you agree to these Terms of Use.
+        If you do not agree, do not install or use the App.
+      </p>
+    </section>
+
+    <section id="license">
+      <h2>2. License</h2>
+      <p>
+        Subject to your compliance with these Terms, you are granted a personal, non-exclusive,
+        non-transferable, revocable license to use the App on any Apple device you own or control,
+        in accordance with the Apple Media Services Terms and Conditions and the
+        <em>Apple iOS App Store Usage Rules</em>.
+      </p>
+    </section>
+
+    <section id="use">
+      <h2>3. Permitted Use</h2>
+      <p>You agree to use the App only for lawful engineering, educational, and research purposes. You agree not to:</p>
+      <ul>
+        <li>Reverse engineer, decompile, or disassemble the App, except to the extent expressly permitted by applicable law.</li>
+        <li>Use the App to develop a competing product or service.</li>
+        <li>Remove or alter any proprietary notices or labels.</li>
+        <li>Use the App in connection with any safety-critical system, flight, marine, or industrial operation without independent verification.</li>
+      </ul>
+    </section>
+
+    <section id="disclaimer">
+      <h2>4. Engineering Disclaimer</h2>
+      <div class="callout">
+        <strong>Read this section carefully.</strong>
+        VFSKILLS provides engineering estimates of the bulk and gradient Richardson numbers and
+        associated atmospheric/oceanic stability regimes. The calculations follow standard
+        formulations (Stull 1988; Monin–Obukhov similarity; Turner 1973), but are necessarily
+        approximations of a complex physical system.
+      </div>
+      <p>
+        VFSKILLS is an aid, not a substitute for:
+      </p>
+      <ul>
+        <li>Field measurements or instrument calibration.</li>
+        <li>Professional meteorological or oceanographic judgement.</li>
+        <li>Compliance with regulatory, aviation, or maritime standards.</li>
+      </ul>
+      <p>
+        You are solely responsible for verifying the suitability of any output for the purpose you
+        intend to use it for. Do not rely on VFSKILLS for safety-critical decisions.
+      </p>
+    </section>
+
+    <section id="no-warranty">
+      <h2>5. No Warranty</h2>
+      <p>
+        TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE APP IS PROVIDED "AS IS" AND
+        "AS AVAILABLE," WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WITHOUT
+        LIMITATION THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE,
+        NON-INFRINGEMENT, AND ACCURACY OF RESULTS.
+      </p>
+      <p>
+        The developer does not warrant that the App will be uninterrupted, error-free, or that
+        any calculation will be free of numerical inaccuracies.
+      </p>
+    </section>
+
+    <section id="liability">
+      <h2>6. Limitation of Liability</h2>
+      <p>
+        TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE DEVELOPER, ITS
+        CONTRIBUTORS, OR AFFILIATES BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL,
+        CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING WITHOUT LIMITATION LOSS OF DATA, LOSS OF
+        PROFITS, OR BUSINESS INTERRUPTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OF, OR
+        INABILITY TO USE, THE APP, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+      </p>
+      <p>
+        In jurisdictions that do not allow the exclusion or limitation of certain damages, the
+        liability of the developer shall be limited to the maximum extent permitted by law.
+      </p>
+    </section>
+
+    <section id="ip">
+      <h2>7. Intellectual Property</h2>
+      <p>
+        VFSKILLS, its name, logo, design, and source code are the intellectual property of the
+        developer and are protected by applicable copyright and trademark law. You may not use
+        the developer's trademarks without prior written permission.
+      </p>
+    </section>
+
+    <section id="third-party">
+      <h2>8. Third-Party Components</h2>
+      <p>
+        VFSKILLS is built with UIKit and Core Animation only and includes no third-party
+        runtime libraries. Methodology references are credited in the in-app Reference tab
+        (Stull 1988; Turner 1973).
+      </p>
+    </section>
+
+    <section id="changes">
+      <h2>9. Changes to These Terms</h2>
+      <p>
+        The developer may update these Terms from time to time. Material changes will be reflected
+        by an updated effective date above and surfaced in the App's Privacy &amp; Disclaimer screen.
+        Continued use of the App after a change indicates acceptance of the updated Terms.
+      </p>
+    </section>
+
+    <section id="contact">
+      <h2>10. Contact</h2>
+      <p>
+        Questions about these Terms:
+        <a href="mailto:emjunkibaslerazutab@gmail.com">emjunkibaslerazutab@gmail.com</a>
+      </p>
+      <p>
+        See also the <a href="privacy.html">Privacy Policy</a> and
+        <a href="support.html">Support</a> pages.
+      </p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="container footer-row">
+    <div>© 2026 VFSKILLS. Built with UIKit, offline by design.</div>
+    <div class="footer-links">
+      <a href="privacy.html">Privacy</a>
+      <a href="support.html">Support</a>
+      <a href="terms.html">Terms of Use</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

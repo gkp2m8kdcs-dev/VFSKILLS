@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VFSKILLS — Atmospheric & Oceanic Stability, On Device</title>
+<meta name="description" content="VFSKILLS is an offline engineering aid for atmospheric and oceanic stability assessment. Bulk and gradient Richardson numbers, regime forecasts, and scenario tooling — all on your device." />
+<meta name="theme-color" content="#0b1220" />
+<link rel="icon" type="image/png" href="VFSKILLS/Assets.xcassets/VFSKILLS.imageset/VFSKILLS.png" />
+<style>
+  :root {
+    --bg-top: #0b1220;
+    --bg-bottom: #050811;
+    --surface: rgba(255, 255, 255, 0.06);
+    --stroke: rgba(255, 255, 255, 0.10);
+    --text-primary: #e8ecf5;
+    --text-secondary: #aab2c5;
+    --text-tertiary: #7a8499;
+    --accent: #5dd1ff;
+    --accent-2: #9b87ff;
+    --good: #4ade80;
+    --warn: #fbbf24;
+    --bad: #fb7185;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "SF Pro Text",
+                 "Helvetica Neue", Arial, sans-serif;
+    color: var(--text-primary);
+    background:
+      radial-gradient(1200px 800px at 80% -10%, rgba(91, 140, 255, 0.18), transparent 60%),
+      radial-gradient(900px 600px at -10% 30%, rgba(155, 135, 255, 0.15), transparent 60%),
+      linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.6;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(11, 18, 32, 0.65);
+    border-bottom: 1px solid var(--stroke);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--text-primary);
+  }
+  .brand img {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    box-shadow: 0 4px 16px rgba(93, 209, 255, 0.35);
+  }
+  .nav-links {
+    display: flex;
+    gap: 22px;
+    font-size: 14px;
+  }
+  .nav-links a {
+    color: var(--text-secondary);
+  }
+  .nav-links a:hover { color: var(--text-primary); text-decoration: none; }
+
+  /* Hero */
+  .hero {
+    padding: 96px 0 64px;
+    text-align: center;
+  }
+  .badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 1px solid var(--stroke);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 12px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 64px);
+    line-height: 1.05;
+    margin: 0 0 20px;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #ffffff 0%, #c8d4ff 50%, #9bbcff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero p.lead {
+    font-size: 18px;
+    color: var(--text-secondary);
+    max-width: 720px;
+    margin: 0 auto 36px;
+  }
+  .cta-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    border: 1px solid transparent;
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+    color: #0b1220;
+    box-shadow: 0 8px 24px rgba(93, 209, 255, 0.35);
+  }
+  .btn-primary:hover { transform: translateY(-1px); text-decoration: none; }
+  .btn-ghost {
+    background: var(--surface);
+    border-color: var(--stroke);
+    color: var(--text-primary);
+  }
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.10); text-decoration: none; }
+
+  /* Section */
+  section { padding: 64px 0; }
+  .section-title {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .section-title h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    margin: 0 0 12px;
+    letter-spacing: -0.01em;
+  }
+  .section-title p {
+    color: var(--text-secondary);
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  /* Feature grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--stroke);
+    border-radius: 18px;
+    padding: 24px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(93, 209, 255, 0.35);
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .card .icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(93, 209, 255, 0.25), rgba(155, 135, 255, 0.25));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+  }
+  .card p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+  }
+
+  /* Privacy callout */
+  .callout {
+    background: linear-gradient(135deg, rgba(93, 209, 255, 0.08), rgba(155, 135, 255, 0.08));
+    border: 1px solid rgba(93, 209, 255, 0.25);
+    border-radius: 20px;
+    padding: 36px;
+    text-align: center;
+  }
+  .callout h2 { margin-top: 0; }
+  .callout p { color: var(--text-secondary); max-width: 640px; margin: 0 auto 8px; }
+
+  /* Screens row */
+  .screens {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+  }
+  .screen {
+    background: var(--surface);
+    border: 1px solid var(--stroke);
+    border-radius: 18px;
+    padding: 16px;
+    text-align: center;
+  }
+  .screen img {
+    width: 100%;
+    max-width: 220px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+  .screen .label {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--stroke);
+    padding: 36px 0 48px;
+    margin-top: 32px;
+    color: var(--text-tertiary);
+    font-size: 13px;
+  }
+  .footer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-links {
+    display: flex;
+    gap: 18px;
+  }
+  .footer-links a { color: var(--text-secondary); }
+
+  @media (max-width: 640px) {
+    .hero { padding: 64px 0 40px; }
+    .nav-links { gap: 14px; font-size: 13px; }
+    section { padding: 48px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <img src="VFSKILLS/Assets.xcassets/VFSKILLS.imageset/VFSKILLS.png" alt="VFSKILLS" />
+      <span>VFSKILLS</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#screens">Screens</a>
+      <a href="#privacy">Privacy</a>
+      <a href="support.html">Support</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <div class="badge">Offline · On Device · No Tracking</div>
+      <h1>Atmospheric &amp; Oceanic Stability,<br/>Engineered On Your Device.</h1>
+      <p class="lead">
+        VFSKILLS turns paired air–sea profiles into bulk and gradient Richardson numbers,
+        regime forecasts, and side-by-side scenario comparisons — entirely on your iPhone or iPad.
+        No servers. No accounts. No telemetry.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#features">Explore Features</a>
+        <a class="btn btn-ghost" href="#privacy">Read Privacy</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <div class="section-title">
+        <h2>Built for Working Profiles</h2>
+        <p>Five interconnected screens, one focused workflow.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="icon">��</div>
+          <h3>Dashboard</h3>
+          <p>At-a-glance bulk and gradient Richardson numbers, regime classification, and trend indicator for your latest profile.</p>
+        </div>
+        <div class="card">
+          <div class="icon">��</div>
+          <h3>Calculator</h3>
+          <p>Pair heights with temperature and wind, unit-aware, with monotonic prefill and live regime verdict.</p>
+        </div>
+        <div class="card">
+          <div class="icon">��</div>
+          <h3>Analysis</h3>
+          <p>Interactive stability chart, layered profiles, and qualitative insight cards explaining the regime.</p>
+        </div>
+        <div class="card">
+          <div class="icon">��️</div>
+          <h3>Scenarios</h3>
+          <p>Save, tag, and compare scenarios. Side-by-side regime deltas highlight what changed and why.</p>
+        </div>
+        <div class="card">
+          <div class="icon">��</div>
+          <h3>Reference</h3>
+          <p>The formulas, threshold values, and assumptions behind every number the app shows.</p>
+        </div>
+        <div class="card">
+          <div class="icon">��</div>
+          <h3>Local Baseline</h3>
+          <p>Estimate the regime at your current coordinates. Disabled by default, never uploaded.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="container">
+      <div class="section-title">
+        <h2>A Closer Look</h2>
+        <p>Interface designed for quick reading in the field.</p>
+      </div>
+      <div class="screens">
+        <div class="screen">
+          <img src="VFSKILLS/Assets.xcassets/VFSKILLS.imageset/VFSKILLS.png" alt="VFSKILLS app icon" />
+          <div class="label">Brand mark</div>
+        </div>
+        <div class="screen">
+          <img src="VFSKILLS/Assets.xcassets/AppIcon.appiconset/logo.png" alt="VFSKILLS logo" />
+          <div class="label">Logo lockup</div>
+        </div>
+        <div class="screen">
+          <img src="VFSKILLS/Assets.xcassets/AppIcon.appiconset/logo%201.png" alt="VFSKILLS logo variant" />
+          <div class="label">Logo variant</div>
+        </div>
+        <div class="screen">
+          <img src="VFSKILLS/Assets.xcassets/AppIcon.appiconset/logo%202.png" alt="VFSKILLS logo variant" />
+          <div class="label">Logo variant</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="container">
+      <div class="callout">
+        <h2>Privacy by Construction</h2>
+        <p>VFSKILLS makes no network requests and includes no analytics, ads, or tracking SDKs.</p>
+        <p>All calculations, saved scenarios, and preferences live on this device. Location is opt-in and never uploaded.</p>
+        <p><a href="privacy.html">Read the full Privacy Policy →</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-row">
+    <div>© 2026 VFSKILLS. Built with UIKit, offline by design.</div>
+    <div class="footer-links">
+      <a href="privacy.html">Privacy</a>
+      <a href="support.html">Support</a>
+      <a href="terms.html">Terms of Use</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
